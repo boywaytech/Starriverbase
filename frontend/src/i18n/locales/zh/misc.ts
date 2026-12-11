@@ -411,7 +411,7 @@ export default {
       backToRecharge: '返回充值',
       viewOrders: '查看订单',
     },
-    currentBalance: '当前余额',
+    currentBalance: '可用 Credits',
     groupFallback: '分组 #{id}',
     rechargeAccount: '充值账户',
     activeSubscription: '当前订阅',

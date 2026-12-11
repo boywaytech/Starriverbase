@@ -57,9 +57,9 @@ export default {
     disabled: '已禁用',
 	    total: '总计',
 	    balance: '余额',
-	    availableBalance: '可用余额',
-	    frozenBalance: '冻结金额',
-	    totalBalance: '总余额',
+	    availableBalance: '可用 Credits',
+	    frozenBalance: '冻结 Credits',
+	    totalBalance: '总 Credits',
 	    available: '可用',
     copiedToClipboard: '已复制到剪贴板',
     copied: '已复制',
@@ -304,6 +304,26 @@ export default {
     invitationCodeValidating: '正在验证邀请码...',
     invitationCodeInvalidCannotRegister: '邀请码无效，请检查后重试',
     oauthOrContinue: '或使用其他继续',
+    loginShowcase: {
+      gatewayTag: 'AI API 统一网关',
+      badge: '企业级多模型智能调度平台',
+      headline: '一个密钥，畅连全球前沿 AI 大模型',
+      subtitle: '集多上游账号池调度、原生协议零损耗转发、并发限流与实时按量计费于一体，为个人开发者与企业团队提供稳定高速的 AI 中转服务。',
+      endpointTitle: '统一接口接入示例',
+      endpointProtocol: 'TLS 1.3 · HTTP/2 · 原生协议兼容',
+      routingLabel: '智能路由',
+      routingValue: '多账号容灾 · 会话粘性 · 实时计费',
+      metricUptimeValue: '99.9%',
+      metricUptimeLabel: '多号池高可用与自动故障切换',
+      metricLatencyValue: '原生协议',
+      metricLatencyLabel: '零损耗流式转发与完整工具调用',
+      metricBillingValue: '实时计量',
+      metricBillingLabel: 'Token 级精确统计与额度管控',
+      consoleTag: '控制台登录',
+      backHome: '返回首页',
+      securityNote: 'TLS 加密传输 · 支持 2FA 与 Passkey 登录',
+      footerNote: '统一鉴权 · 审计留痕 · 企业级稳定接入'
+    },
     linuxdo: {
       signIn: '使用 Linux.do 登录',
       orContinue: '或使用邮箱密码继续',
@@ -444,7 +464,8 @@ export default {
     invalidResetLink: '无效的重置链接',
     invalidResetLinkHint: '此密码重置链接无效或已过期。请重新请求一个新链接。',
     requestNewResetLink: '请求新的重置链接',
-    invalidOrExpiredToken: '密码重置链接无效或已过期。请重新请求一个新链接。'
+    invalidOrExpiredToken: '密码重置链接无效或已过期。请重新请求一个新链接。',
+    totpVerifyFailed: '二次验证失败，请重试'
   },
 
   // Step-up（敏感操作二次验证）

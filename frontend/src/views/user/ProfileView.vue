@@ -4,6 +4,20 @@
       data-testid="profile-shell"
       class="mx-auto max-w-[950px] space-y-6"
     >
+      <section
+        class="relative overflow-hidden rounded-[22px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-5 text-slate-900 shadow-[0_18px_42px_-28px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white"
+      >
+        <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-[11px] font-bold text-[#2563eb] dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+          账户安全与身份管理
+        </span>
+        <h2 class="mt-2 text-xl font-black tracking-tight text-slate-900 dark:text-white">
+          个人资料与安全设置
+        </h2>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+          管理您的登录密码、第三方账号绑定、双重验证与安全会话，保障 API 资产与余额安全。
+        </p>
+      </section>
+
       <ProfileInfoCard
         :user="user"
         :linuxdo-enabled="linuxdoOAuthEnabled"

@@ -305,6 +305,26 @@ export default {
     invitationCodeValidating: 'Validating invitation code...',
     invitationCodeInvalidCannotRegister: 'Invalid invitation code. Please check and try again',
     oauthOrContinue: 'or continue with others',
+    loginShowcase: {
+      gatewayTag: 'Unified AI Gateway',
+      badge: 'Enterprise Multi-Model Routing Platform',
+      headline: 'One Key. Every Frontier AI Model.',
+      subtitle: 'Built for developers and teams — combining multi-upstream pooling, native protocol compatibility, smart failover, and real-time token metering in one high-availability AI relay.',
+      endpointTitle: 'Unified Endpoint Preview',
+      endpointProtocol: 'TLS 1.3 · HTTP/2 · Native Protocol',
+      routingLabel: 'Routing',
+      routingValue: 'Auto Failover · Sticky Session · Live Metering',
+      metricUptimeValue: '99.9%',
+      metricUptimeLabel: 'Multi-pool high availability & failover',
+      metricLatencyValue: 'Native API',
+      metricLatencyLabel: 'Zero-loss streaming & full tool-calling',
+      metricBillingValue: 'Real-Time',
+      metricBillingLabel: 'Token-level metering & quota control',
+      consoleTag: 'Console Access',
+      backHome: 'Back to Home',
+      securityNote: 'Encrypted via TLS · Supports 2FA & Passkey',
+      footerNote: 'Unified Auth · Audit Ready · Enterprise SLA'
+    },
     linuxdo: {
       signIn: 'Continue with Linux.do',
       orContinue: 'or continue with email',
@@ -445,7 +465,8 @@ export default {
     invalidResetLink: 'Invalid Reset Link',
     invalidResetLinkHint: 'This password reset link is invalid or has expired. Please request a new one.',
     requestNewResetLink: 'Request New Reset Link',
-    invalidOrExpiredToken: 'The password reset link is invalid or has expired. Please request a new one.'
+    invalidOrExpiredToken: 'The password reset link is invalid or has expired. Please request a new one.',
+    totpVerifyFailed: 'Two-factor verification failed, please try again'
   },
 
   // Step-up (sudo) 2FA prompt

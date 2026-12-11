@@ -777,7 +777,7 @@ export default {
   redeem: {
     title: '兑换码',
     description: '输入兑换码以充值余额或增加并发数',
-    currentBalance: '当前余额',
+    currentBalance: '可用 Credits',
     concurrency: '并发数',
     requests: '请求',
     redeemCodeLabel: '兑换码',

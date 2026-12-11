@@ -63,29 +63,23 @@ describe('AppSidebar header styles', () => {
   })
 })
 
-describe('AppSidebar subscription feature flag', () => {
-  it('gates the My Subscriptions entry behind the subscription public-settings flag', () => {
+describe('AppSidebar consolidated user hubs and feature flags', () => {
+  it('hides the admin Subscription Management entry on recharge-only sites', () => {
     expect(componentSource).toContain('const flagSubscription = makeSidebarFlag(FeatureFlags.subscription)')
-    expect(componentSource).toMatch(/path: '\/subscriptions'[^\n]*featureFlag: flagSubscription/)
-  })
-
-  it('also hides the admin Subscription Management entry on recharge-only sites', () => {
     expect(componentSource).toMatch(/path: '\/admin\/subscriptions'[^\n]*featureFlag: flagSubscription/)
   })
 
-  it('derives the purchase entry label from the site billing mode', () => {
-    expect(componentSource).toContain("import { resolveSiteBillingMode } from '@/utils/siteBillingMode'")
-    expect(componentSource).toMatch(/case 'recharge_only':\s*return t\('nav\.recharge'\)/)
-    expect(componentSource).toMatch(/case 'subscription_only':\s*return t\('nav\.subscribe'\)/)
-    expect(componentSource).toMatch(/path: '\/purchase'[^\n]*label: purchaseNavLabel\.value/)
+  it('consolidates wallet, channels, and keys routes with matchPaths highlighting', () => {
+    expect(componentSource).toContain("matchPaths: ['/purchase', '/redeem', '/subscriptions', '/orders']")
+    expect(componentSource).toContain("matchPaths: ['/available-channels', '/monitor']")
+    expect(componentSource).toContain("matchPaths: ['/keys', '/settings/mcp']")
   })
 })
 
 describe('AppSidebar MCP entry', () => {
-  it('uses the MCP logo and shows the entry only when the deployment enables MCP', () => {
+  it('uses the MCP logo and gates simple-mode MCP behind the MCP feature flag', () => {
     expect(componentSource).toContain("render: () => h(Icon, { name: 'mcp' })")
     expect(componentSource).toContain('const flagMCP = makeSidebarFlag(FeatureFlags.mcp)')
-    expect(componentSource).toMatch(/path: '\/settings\/mcp'[^\n]*icon: MCPIcon, featureFlag: flagMCP/)
     expect(componentSource).toMatch(/if \(flagMCP\(\)\) filtered\.push\(\{ path: '\/settings\/mcp'[^\n]*icon: MCPIcon/)
     expect(componentSource).not.toMatch(/path: '\/settings\/mcp'[^\n]*PluginIcon/)
   })

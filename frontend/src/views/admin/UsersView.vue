@@ -1,5 +1,14 @@
 <template>
   <AppLayout>
+    <section class="relative mb-5 overflow-hidden rounded-[20px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-4 text-slate-900 shadow-[0_14px_34px_-24px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black tracking-tight text-slate-900 dark:text-white">客户账户与余额管理</h2>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">统一管理全站注册客户、余额调账、并发限额、专属返佣比例与分组授权。</p>
+        </div>
+      </div>
+    </section>
+
     <TablePageLayout>
       <!-- Single Row: Search, Filters, and Actions -->
       <template #filters>

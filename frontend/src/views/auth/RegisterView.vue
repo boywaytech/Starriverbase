@@ -1,12 +1,25 @@
 <template>
-  <AuthLayout>
-    <div class="space-y-6">
+  <AuthCosmicShell
+    :site-name="siteName"
+    :site-logo="siteLogo"
+    :current-locale="currentLocale"
+    badge-text="快速注册 · 立即获取统一 API Key"
+    subtitle-text="创建一个账户即可在一个统一余额下调用 211+ 主流大模型，支持按量透明计费、失败全退与企业对公开票。"
+    mode="register"
+    :show-register-tab="true"
+    @toggle-language="toggleLanguage"
+  >
+    <div class="space-y-5">
       <!-- Title -->
-      <div class="text-center">
-        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+      <div>
+        <div class="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#4f46e5]/20 bg-[#eef2ff] px-3 py-1 text-[11px] font-bold tracking-wide text-[#2563eb] dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#2563eb] dark:bg-indigo-400"></span>
+          <span>创建账号</span>
+        </div>
+        <h2 class="text-[26px] font-black tracking-tight text-[#07111f] dark:text-white">
           {{ t('auth.createAccount') }}
         </h2>
-        <p class="mt-2 text-sm text-gray-500 dark:text-dark-400">
+        <p class="mt-1.5 text-[14px] font-medium text-[#506176] dark:text-slate-400">
           {{ t('auth.signUpToStart', { siteName }) }}
         </p>
       </div>
@@ -14,7 +27,7 @@
       <!-- Registration Disabled Message -->
       <div
         v-if="!registrationEnabled && settingsLoaded"
-        class="rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800/50 dark:bg-amber-900/20"
+        class="rounded-2xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800/50 dark:bg-amber-900/20"
       >
         <div class="flex items-start gap-3">
           <div class="flex-shrink-0">
@@ -27,15 +40,15 @@
       </div>
 
       <!-- Registration Form -->
-      <form v-else @submit.prevent="handleRegister" class="space-y-5">
+      <form v-else @submit.prevent="handleRegister" class="space-y-4">
         <!-- Email Input -->
         <div>
-          <label for="email" class="input-label">
+          <label for="email" class="mb-1.5 block text-[13.5px] font-bold text-[#07111f] dark:text-slate-200">
             {{ t('auth.emailLabel') }}
           </label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="mail" size="md" class="text-gray-400 dark:text-dark-500" />
+              <Icon name="mail" size="md" class="text-slate-400 dark:text-slate-500" />
             </div>
             <input
               id="email"
@@ -45,8 +58,8 @@
               autofocus
               autocomplete="email"
               :disabled="registrationActionDisabled"
-              class="input pl-11"
-              :class="{ 'input-error': errors.email }"
+              class="h-11 w-full rounded-[13px] border border-[#dce6fb] bg-[#f8faff] pl-11 pr-4 text-sm text-[#07111f] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563eb] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563eb]/12 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
+              :class="{ 'input-error !border-red-500 !focus:border-red-500 !focus:ring-red-500/15': errors.email }"
               :placeholder="t('auth.emailPlaceholder')"
             />
           </div>
@@ -54,12 +67,12 @@
 
         <!-- Password Input -->
         <div>
-          <label for="password" class="input-label">
+          <label for="password" class="mb-1.5 block text-[13.5px] font-bold text-[#07111f] dark:text-slate-200">
             {{ t('auth.passwordLabel') }}
           </label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="lock" size="md" class="text-gray-400 dark:text-dark-500" />
+              <Icon name="lock" size="md" class="text-slate-400 dark:text-slate-500" />
             </div>
             <input
               id="password"
@@ -68,33 +81,33 @@
               required
               autocomplete="new-password"
               :disabled="registrationActionDisabled"
-              class="input pl-11 pr-11"
-              :class="{ 'input-error': errors.password }"
+              class="h-11 w-full rounded-[13px] border border-[#dce6fb] bg-[#f8faff] pl-11 pr-11 text-sm text-[#07111f] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563eb] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563eb]/12 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
+              :class="{ 'input-error !border-red-500 !focus:border-red-500 !focus:ring-red-500/15': errors.password }"
               :placeholder="t('auth.createPasswordPlaceholder')"
             />
             <button
               type="button"
               :disabled="registrationActionDisabled"
               @click="showPassword = !showPassword"
-              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-dark-300"
+              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition-colors hover:text-[#2563eb] dark:hover:text-indigo-400"
             >
               <Icon v-if="showPassword" name="eyeOff" size="md" />
               <Icon v-else name="eye" size="md" />
             </button>
           </div>
-          <p class="input-hint">
+          <p class="mt-1 text-xs text-[#64748b] dark:text-slate-400">
             {{ t('auth.passwordHint') }}
           </p>
         </div>
 
         <!-- Confirm Password Input -->
         <div>
-          <label for="confirmPassword" class="input-label">
+          <label for="confirmPassword" class="mb-1.5 block text-[13.5px] font-bold text-[#07111f] dark:text-slate-200">
             {{ t('auth.confirmPassword') }}
           </label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="lock" size="md" class="text-gray-400 dark:text-dark-500" />
+              <Icon name="lock" size="md" class="text-slate-400 dark:text-slate-500" />
             </div>
             <input
               id="confirmPassword"
@@ -103,15 +116,15 @@
               required
               autocomplete="new-password"
               :disabled="registrationActionDisabled"
-              class="input pl-11 pr-11"
-              :class="{ 'input-error': errors.confirmPassword }"
+              class="h-11 w-full rounded-[13px] border border-[#dce6fb] bg-[#f8faff] pl-11 pr-11 text-sm text-[#07111f] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563eb] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563eb]/12 disabled:cursor-not-allowed disabled:bg-slate-100 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-indigo-500"
+              :class="{ 'input-error !border-red-500 !focus:border-red-500 !focus:ring-red-500/15': errors.confirmPassword }"
               :placeholder="t('auth.confirmPasswordPlaceholder')"
             />
             <button
               type="button"
               :disabled="registrationActionDisabled"
               @click="showConfirmPassword = !showConfirmPassword"
-              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-gray-400 transition-colors hover:text-gray-600 dark:hover:text-dark-300"
+              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 transition-colors hover:text-[#2563eb] dark:hover:text-indigo-400"
             >
               <Icon v-if="showConfirmPassword" name="eyeOff" size="md" />
               <Icon v-else name="eye" size="md" />
@@ -121,29 +134,28 @@
 
         <!-- Invitation Code Input (Required when enabled) -->
         <div v-if="invitationCodeEnabled">
-          <label for="invitation_code" class="input-label">
+          <label for="invitation_code" class="mb-1.5 block text-[13.5px] font-bold text-[#07111f] dark:text-slate-200">
             {{ t('auth.invitationCodeLabel') }}
           </label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="key" size="md" :class="invitationValidation.valid ? 'text-green-500' : 'text-gray-400 dark:text-dark-500'" />
+              <Icon name="key" size="md" :class="invitationValidation.valid ? 'text-green-500' : 'text-slate-400 dark:text-slate-500'" />
             </div>
             <input
               id="invitation_code"
               v-model="formData.invitation_code"
               type="text"
               :disabled="registrationActionDisabled"
-              class="input pl-11 pr-10"
+              class="h-11 w-full rounded-[13px] border border-[#dce6fb] bg-[#f8faff] pl-11 pr-10 text-sm text-[#07111f] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563eb] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563eb]/12 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
               :class="{
-                'border-green-500 focus:border-green-500 focus:ring-green-500': invitationValidation.valid,
-                'border-red-500 focus:border-red-500 focus:ring-red-500': invitationValidation.invalid || errors.invitation_code
+                '!border-green-500 !focus:border-green-500 !focus:ring-green-500/15': invitationValidation.valid,
+                '!border-red-500 !focus:border-red-500 !focus:ring-red-500/15': invitationValidation.invalid || errors.invitation_code
               }"
               :placeholder="t('auth.invitationCodePlaceholder')"
               @input="handleInvitationCodeInput"
             />
-            <!-- Validation indicator -->
             <div v-if="invitationValidating" class="absolute inset-y-0 right-0 flex items-center pr-3.5">
-              <svg class="h-4 w-4 animate-spin text-gray-400" fill="none" viewBox="0 0 24 24">
+              <svg class="h-4 w-4 animate-spin text-slate-400" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -155,9 +167,8 @@
               <Icon name="exclamationCircle" size="md" class="text-red-500" />
             </div>
           </div>
-          <!-- Invitation code validation result -->
           <transition name="fade">
-            <div v-if="invitationValidation.valid" class="mt-2 flex items-center gap-2 rounded-lg bg-green-50 px-3 py-2 dark:bg-green-900/20">
+            <div v-if="invitationValidation.valid" class="mt-2 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 dark:bg-green-900/20">
               <Icon name="checkCircle" size="sm" class="text-green-600 dark:text-green-400" />
               <span class="text-sm text-green-700 dark:text-green-400">
                 {{ t('auth.invitationCodeValid') }}
@@ -168,20 +179,20 @@
 
         <!-- Affiliate Invitation Code Input (Optional) -->
         <div v-else-if="affiliateEnabled" data-testid="affiliate-invitation-field">
-          <label for="affiliate_code" class="input-label">
+          <label for="affiliate_code" class="mb-1.5 block text-[13.5px] font-bold text-[#07111f] dark:text-slate-200">
             {{ t('auth.invitationCodeLabel') }}
-            <span class="ml-1 text-xs font-normal text-gray-400 dark:text-dark-500">({{ t('common.optional') }})</span>
+            <span class="ml-1 text-xs font-normal text-slate-400 dark:text-slate-500">({{ t('common.optional') }})</span>
           </label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="key" size="md" class="text-gray-400 dark:text-dark-500" />
+              <Icon name="key" size="md" class="text-slate-400 dark:text-slate-500" />
             </div>
             <input
               id="affiliate_code"
               v-model="formData.aff_code"
               type="text"
               :disabled="registrationActionDisabled"
-              class="input pl-11"
+              class="h-11 w-full rounded-[13px] border border-[#dce6fb] bg-[#f8faff] pl-11 pr-4 text-sm text-[#07111f] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563eb] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563eb]/12 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
               :placeholder="t('auth.invitationCodePlaceholder')"
             />
           </div>
@@ -189,30 +200,29 @@
 
         <!-- Promo Code Input (Optional) -->
         <div v-if="promoCodeEnabled">
-          <label for="promo_code" class="input-label">
+          <label for="promo_code" class="mb-1.5 block text-[13.5px] font-bold text-[#07111f] dark:text-slate-200">
             {{ t('auth.promoCodeLabel') }}
-            <span class="ml-1 text-xs font-normal text-gray-400 dark:text-dark-500">({{ t('common.optional') }})</span>
+            <span class="ml-1 text-xs font-normal text-slate-400 dark:text-slate-500">({{ t('common.optional') }})</span>
           </label>
           <div class="relative">
             <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-              <Icon name="gift" size="md" :class="promoValidation.valid ? 'text-green-500' : 'text-gray-400 dark:text-dark-500'" />
+              <Icon name="gift" size="md" :class="promoValidation.valid ? 'text-green-500' : 'text-slate-400 dark:text-slate-500'" />
             </div>
             <input
               id="promo_code"
               v-model="formData.promo_code"
               type="text"
               :disabled="registrationActionDisabled"
-              class="input pl-11 pr-10"
+              class="h-11 w-full rounded-[13px] border border-[#dce6fb] bg-[#f8faff] pl-11 pr-10 text-sm text-[#07111f] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563eb] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#2563eb]/12 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-100"
               :class="{
-                'border-green-500 focus:border-green-500 focus:ring-green-500': promoValidation.valid,
-                'border-red-500 focus:border-red-500 focus:ring-red-500': promoValidation.invalid
+                '!border-green-500 !focus:border-green-500 !focus:ring-green-500/15': promoValidation.valid,
+                '!border-red-500 !focus:border-red-500 !focus:ring-red-500/15': promoValidation.invalid
               }"
               :placeholder="t('auth.promoCodePlaceholder')"
               @input="handlePromoCodeInput"
             />
-            <!-- Validation indicator -->
             <div v-if="promoValidating" class="absolute inset-y-0 right-0 flex items-center pr-3.5">
-              <svg class="h-4 w-4 animate-spin text-gray-400" fill="none" viewBox="0 0 24 24">
+              <svg class="h-4 w-4 animate-spin text-slate-400" fill="none" viewBox="0 0 24 24">
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
               </svg>
@@ -224,9 +234,8 @@
               <Icon name="exclamationCircle" size="md" class="text-red-500" />
             </div>
           </div>
-          <!-- Promo code validation result -->
           <transition name="fade">
-            <div v-if="promoValidation.valid" class="mt-2 flex items-center gap-2 rounded-lg bg-green-50 px-3 py-2 dark:bg-green-900/20">
+            <div v-if="promoValidation.valid" class="mt-2 flex items-center gap-2 rounded-xl bg-green-50 px-3 py-2 dark:bg-green-900/20">
               <Icon name="gift" size="sm" class="text-green-600 dark:text-green-400" />
               <span class="text-sm text-green-700 dark:text-green-400">
                 {{ t('auth.promoCodeValid', { amount: promoValidation.bonusAmount?.toFixed(2) }) }}
@@ -266,11 +275,11 @@
           @open="showAgreementModal = true"
         />
 
-        <!-- Submit Button -->
+        <!-- Submit Button (Exact Homepage CTA Gradient) -->
         <button
           type="submit"
           :disabled="registrationActionDisabled || (turnstileEnabled && !turnstileToken)"
-          class="btn btn-primary w-full"
+          class="btn btn-primary h-12 w-full rounded-[14px] !border-0 !bg-gradient-to-r !from-[#2563eb] !via-[#7c3aed] !to-[#06b6d4] text-[15px] font-bold text-white !shadow-[0_16px_30px_-18px_rgba(37,99,235,0.85)] transition-all hover:-translate-y-0.5 hover:opacity-95 focus:!ring-[#2563eb]/40"
         >
           <svg
             v-if="isLoading"
@@ -278,19 +287,8 @@
             fill="none"
             viewBox="0 0 24 24"
           >
-            <circle
-              class="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              stroke-width="4"
-            ></circle>
-            <path
-              class="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-            ></path>
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
           <Icon v-else name="userPlus" size="md" class="mr-2" />
           {{
@@ -301,16 +299,15 @@
                 : t('auth.createAccount')
           }}
         </button>
-
       </form>
 
       <div v-if="showOAuthLogin" class="space-y-3 pt-1">
         <div class="flex items-center gap-3">
-          <div class="h-px flex-1 bg-gray-200 dark:bg-dark-700"></div>
-          <span class="text-xs text-gray-500 dark:text-dark-400">
+          <div class="h-px flex-1 bg-[#e5ecf8] dark:bg-slate-800"></div>
+          <span class="text-xs font-medium text-slate-400 dark:text-slate-500">
             {{ t('auth.oauthOrContinue') }}
           </span>
-          <div class="h-px flex-1 bg-gray-200 dark:bg-dark-700"></div>
+          <div class="h-px flex-1 bg-[#e5ecf8] dark:bg-slate-800"></div>
         </div>
 
         <EmailOAuthButtons
@@ -347,28 +344,28 @@
           @start="handleOAuthStart"
         />
       </div>
-    </div>
 
-    <!-- Footer -->
-    <template #footer>
-      <p class="text-gray-500 dark:text-dark-400">
-        {{ t('auth.alreadyHaveAccount') }}
-        <router-link
-          to="/login"
-          class="font-medium text-primary-600 transition-colors hover:text-primary-500 dark:text-primary-400 dark:hover:text-primary-300"
-        >
-          {{ t('auth.signIn') }}
-        </router-link>
-      </p>
-    </template>
-  </AuthLayout>
+      <!-- Login Entry -->
+      <div class="border-t border-[#eef2f8] pt-5 text-center text-sm dark:border-slate-800">
+        <p class="text-[#506176] dark:text-slate-400">
+          {{ t('auth.alreadyHaveAccount') }}
+          <router-link
+            to="/login"
+            class="ml-1 font-bold text-[#2563eb] transition-colors hover:text-[#4f46e5] dark:text-indigo-400"
+          >
+            {{ t('auth.signIn') }}
+          </router-link>
+        </p>
+      </div>
+    </div>
+  </AuthCosmicShell>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, reactive, onMounted, onUnmounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { AuthLayout } from '@/components/layout'
+import AuthCosmicShell from './AuthCosmicShell.vue'
 import LinuxDoOAuthSection from '@/components/auth/LinuxDoOAuthSection.vue'
 import OidcOAuthSection from '@/components/auth/OidcOAuthSection.vue'
 import WechatOAuthSection from '@/components/auth/WechatOAuthSection.vue'
@@ -377,6 +374,8 @@ import LoginAgreementPrompt from '@/components/auth/LoginAgreementPrompt.vue'
 import Icon from '@/components/icons/Icon.vue'
 import TurnstileWidget from '@/components/CaptchaChallenge.vue'
 import { useAuthStore, useAppStore } from '@/stores'
+import { setLocale } from '@/i18n'
+import { sanitizeUrl } from '@/utils/url'
 import {
   buildOAuthLoginStartURL,
   getPublicSettings,
@@ -441,6 +440,21 @@ const aliyunCaptchaSceneId = ref<string>('')
 const aliyunCaptchaPrefix = ref<string>('')
 const aliyunCaptchaRegion = ref<string>('cn')
 const siteName = ref<string>('Sub2API')
+const siteLogo = computed(() =>
+  sanitizeUrl(appStore.cachedPublicSettings?.site_logo || appStore.siteLogo || '', {
+    allowRelative: true,
+    allowDataUrl: true
+  })
+)
+const currentLocale = computed(() => String(locale?.value || 'zh'))
+function toggleLanguage() {
+  const next = currentLocale.value === 'zh' ? 'en' : 'zh'
+  try {
+    setLocale(next)
+  } catch {
+    if (locale) locale.value = next
+  }
+}
 const linuxdoOAuthEnabled = ref<boolean>(false)
 const wechatOAuthEnabled = ref<boolean>(false)
 const oidcOAuthEnabled = ref<boolean>(false)

@@ -13282,10 +13282,10 @@ watch(
 
 /* ============ 系统设置 Tab 导航 ============ */
 .settings-tabs-shell {
-  @apply sticky z-20 -mx-1 rounded-2xl border border-white/80 bg-white/90 p-1.5 backdrop-blur-xl;
+  @apply sticky z-20 -mx-1 rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 backdrop-blur-xl;
   top: 4.75rem;
   box-shadow:
-    0 12px 28px rgb(15 23 42 / 0.07),
+    0 10px 26px rgb(15 23 42 / 0.06),
     0 1px 0 rgb(255 255 255 / 0.9) inset;
 }
 
@@ -13355,7 +13355,7 @@ watch(
   height: 2px;
   border-radius: 9999px;
   content: "";
-  background: linear-gradient(90deg, #14b8a6, #0ea5e9);
+  background: linear-gradient(90deg, #2563eb, #0284c7);
 }
 
 .settings-tab-icon {
@@ -13377,9 +13377,9 @@ watch(
 
 /* ============ 系统设置 保存浮标 ============ */
 .settings-save-dock {
-  @apply sticky bottom-3 z-20 ml-auto flex w-fit items-center rounded-full border border-white/80 bg-white/90 p-1.5 backdrop-blur-xl;
+  @apply sticky bottom-3 z-20 ml-auto flex w-fit items-center rounded-full border border-slate-200/80 bg-white/95 p-1.5 backdrop-blur-xl;
   box-shadow:
-    0 10px 26px rgb(15 23 42 / 0.12),
+    0 10px 26px rgb(15 23 42 / 0.1),
     0 1px 0 rgb(255 255 255 / 0.9) inset;
 }
 </style>

@@ -7,296 +7,307 @@
       </div>
 
       <template v-else-if="stats">
-        <!-- Row 1: Core Stats -->
-        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <!-- Total API Keys -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-blue-100 p-2 dark:bg-blue-900/30">
-                <Icon name="key" size="md" class="text-blue-600 dark:text-blue-400" :stroke-width="2" />
+        <!-- Executive Light Commercial Command Banner -->
+        <section class="relative overflow-hidden rounded-[24px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] p-6 text-slate-900 shadow-[0_20px_48px_-28px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white sm:p-7">
+          <div class="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl"></div>
+          <div class="pointer-events-none absolute -bottom-20 left-1/4 h-56 w-56 rounded-full bg-indigo-500/10 blur-3xl"></div>
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(37,99,235,0.08)_1px,transparent_1px)] bg-[size:22px_22px] opacity-60 dark:opacity-20"></div>
+
+          <div class="relative z-10 grid gap-6 xl:grid-cols-12 xl:items-center">
+            <!-- Left Status, Commercial Positioning & Quick Ops -->
+            <div class="space-y-4 xl:col-span-7">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                  <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
+                  <span>全站算力网关 · 实时在线</span>
+                </span>
+                <span class="rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-1 text-[11px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-200">
+                  活跃客户 {{ stats.active_users }}
+                </span>
+                <span class="hidden rounded-full border border-slate-200 bg-white/90 px-2.5 py-1 text-[11px] font-medium text-slate-600 dark:border-dark-600 dark:bg-dark-800 dark:text-slate-300 sm:inline-flex">
+                  多节点容灾 · 账单实时对账
+                </span>
               </div>
+
               <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.apiKeys') }}
+                <h2 class="text-[24px] font-black tracking-tight text-slate-900 dark:text-white sm:text-[26px]">
+                  星河算力中枢 · 平台运营指挥台
+                </h2>
+                <p class="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+                  全局统筹多模型 Token 吞吐、实收与上游渠道成本毛利、上游账号池健康度及用户消费排行，助力企业级中转服务稳健商业化运营。
                 </p>
-                <p class="text-xl font-bold text-gray-900 dark:text-white">
-                  {{ stats.total_api_keys }}
-                </p>
-                <p class="text-xs text-green-600 dark:text-green-400">
-                  {{ stats.active_api_keys }} {{ t('common.active') }}
-                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button
+                  type="button"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-[11px] bg-gradient-to-r from-[#2563eb] via-[#4f46e5] to-[#6366f1] px-4 text-[12.5px] font-bold text-white shadow-md shadow-blue-500/20 transition-all hover:brightness-105"
+                  @click="router.push('/admin/accounts')"
+                >
+                  <Icon name="server" size="xs" />
+                  <span>账号池调度</span>
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-[11px] border border-[#dce6fb] bg-white px-3.5 text-[12.5px] font-bold text-slate-700 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 dark:border-dark-600 dark:bg-dark-800 dark:text-slate-200 dark:hover:bg-dark-700"
+                  @click="router.push('/admin/groups')"
+                >
+                  <Icon name="grid" size="xs" />
+                  <span>{{ t('admin.dashboard.groupPricing') }}</span>
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-[11px] border border-[#dce6fb] bg-white px-3.5 text-[12.5px] font-bold text-slate-700 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 dark:border-dark-600 dark:bg-dark-800 dark:text-slate-200 dark:hover:bg-dark-700"
+                  @click="router.push('/admin/users')"
+                >
+                  <Icon name="users" size="xs" />
+                  <span>客户与余额</span>
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-[11px] border border-amber-200 bg-amber-50/80 px-3.5 text-[12.5px] font-bold text-amber-800 shadow-sm transition-colors hover:bg-amber-100 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300"
+                  @click="router.push('/admin/partners')"
+                >
+                  <Icon name="globe" size="xs" />
+                  <span>招商与白标</span>
+                </button>
+                <button
+                  v-if="canUseBatchImage"
+                  type="button"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-[11px] border border-[#dce6fb] bg-white px-3.5 text-[12.5px] font-bold text-slate-700 shadow-sm transition-colors hover:border-blue-300 hover:bg-blue-50/50 hover:text-blue-700 dark:border-dark-600 dark:bg-dark-800 dark:text-slate-200 dark:hover:bg-dark-700"
+                  @click="router.push('/batch-image')"
+                >
+                  <Icon name="sparkles" size="xs" />
+                  <span>{{ t('admin.dashboard.batchImage') }}</span>
+                </button>
+                <button
+                  type="button"
+                  :disabled="chartsLoading"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-[11px] border border-slate-200 bg-white/80 px-3.5 text-[12.5px] font-semibold text-slate-600 transition-colors hover:bg-white hover:text-slate-900 disabled:opacity-50 dark:border-dark-600 dark:bg-dark-800/80 dark:text-slate-300 dark:hover:text-white"
+                  @click="loadDashboardStats"
+                >
+                  <Icon name="refresh" size="xs" :class="{ 'animate-spin': chartsLoading }" />
+                  <span>{{ t('common.refresh') }}</span>
+                </button>
               </div>
             </div>
-          </div>
 
-          <!-- Service Accounts -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-purple-100 p-2 dark:bg-purple-900/30">
-                <Icon name="server" size="md" class="text-purple-600 dark:text-purple-400" :stroke-width="2" />
-              </div>
-              <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.accounts') }}
-                </p>
-                <p class="text-xl font-bold text-gray-900 dark:text-white">
-                  {{ stats.total_accounts }}
-                </p>
-                <p class="text-xs">
-                  <span class="text-green-600 dark:text-green-400"
-                    >{{ stats.normal_accounts }} {{ t('common.active') }}</span
-                  >
-                  <span v-if="stats.error_accounts > 0" class="ml-1 text-red-500"
-                    >{{ stats.error_accounts }} {{ t('common.error') }}</span
-                  >
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Today Requests -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-green-100 p-2 dark:bg-green-900/30">
-                <Icon name="chart" size="md" class="text-green-600 dark:text-green-400" :stroke-width="2" />
-              </div>
-              <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.todayRequests') }}
-                </p>
-                <p class="text-xl font-bold text-gray-900 dark:text-white">
-                  {{ stats.today_requests }}
-                </p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">
-                  {{ t('common.total') }}: {{ formatNumber(stats.total_requests) }}
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- New Users Today -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-emerald-100 p-2 dark:bg-emerald-900/30">
-                <Icon name="userPlus" size="md" class="text-emerald-600 dark:text-emerald-400" :stroke-width="2" />
-              </div>
-              <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.users') }}
-                </p>
-                <p class="text-xl font-bold text-emerald-600 dark:text-emerald-400">
-                  +{{ stats.today_new_users }}
-                </p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">
-                  {{ t('common.total') }}: {{ formatNumber(stats.total_users) }}
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Row 2: Token Stats -->
-        <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <!-- Today Tokens -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-amber-100 p-2 dark:bg-amber-900/30">
-                <Icon name="cube" size="md" class="text-amber-600 dark:text-amber-400" :stroke-width="2" />
-              </div>
-              <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.todayTokens') }}
-                </p>
-                <p class="text-xl font-bold text-gray-900 dark:text-white">
-                  {{ formatTokens(stats.today_tokens) }}
-                </p>
-                <p class="text-xs">
-                  <span
-                    class="text-green-600 dark:text-green-400"
-                    :title="t('admin.dashboard.actual')"
-                    >${{ formatCost(stats.today_actual_cost) }}</span
-                  >
-                  <span class="text-gray-400 dark:text-gray-500"> / </span>
-                  <span
-                    class="text-orange-500 dark:text-orange-400"
-                    :title="t('admin.dashboard.accountCost')"
-                    >${{ formatCost(stats.today_account_cost) }}</span
-                  >
-                  <span class="text-gray-400 dark:text-gray-500"> / </span>
-                  <span
-                    class="text-gray-400 dark:text-gray-500"
-                    :title="t('admin.dashboard.standard')"
-                    >${{ formatCost(stats.today_cost) }}</span
-                  >
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Total Tokens -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-indigo-100 p-2 dark:bg-indigo-900/30">
-                <Icon name="database" size="md" class="text-indigo-600 dark:text-indigo-400" :stroke-width="2" />
-              </div>
-              <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.totalTokens') }}
-                </p>
-                <p class="text-xl font-bold text-gray-900 dark:text-white">
-                  {{ formatTokens(stats.total_tokens) }}
-                </p>
-                <p class="text-xs">
-                  <span
-                    class="text-green-600 dark:text-green-400"
-                    :title="t('admin.dashboard.actual')"
-                    >${{ formatCost(stats.total_actual_cost) }}</span
-                  >
-                  <span class="text-gray-400 dark:text-gray-500"> / </span>
-                  <span
-                    class="text-orange-500 dark:text-orange-400"
-                    :title="t('admin.dashboard.accountCost')"
-                    >${{ formatCost(stats.total_account_cost) }}</span
-                  >
-                  <span class="text-gray-400 dark:text-gray-500"> / </span>
-                  <span
-                    class="text-gray-400 dark:text-gray-500"
-                    :title="t('admin.dashboard.standard')"
-                    >${{ formatCost(stats.total_cost) }}</span
-                  >
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Performance (RPM/TPM) -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-violet-100 p-2 dark:bg-violet-900/30">
-                <Icon name="bolt" size="md" class="text-violet-600 dark:text-violet-400" :stroke-width="2" />
-              </div>
-              <div class="flex-1">
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.performance') }}
-                </p>
-                <div class="flex items-baseline gap-2">
-                  <p class="text-xl font-bold text-gray-900 dark:text-white">
-                    {{ formatTokens(stats.rpm) }}
-                  </p>
-                  <span class="text-xs text-gray-500 dark:text-gray-400">RPM</span>
+            <!-- Right 2x2 Live Telemetry & Revenue Panel -->
+            <div class="grid grid-cols-2 gap-3 xl:col-span-5">
+              <div class="rounded-[18px] border border-[#dce6fb] bg-white/95 p-4 shadow-sm backdrop-blur-md dark:border-dark-700 dark:bg-dark-800/90">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-blue-600 dark:text-blue-400">实时请求速率</span>
+                  <span class="h-2 w-2 rounded-full bg-blue-500"></span>
                 </div>
-                <div class="flex items-baseline gap-2">
-                  <p class="text-sm font-semibold text-violet-600 dark:text-violet-400">
-                    {{ formatTokens(stats.tpm) }}
-                  </p>
-                  <span class="text-xs text-gray-500 dark:text-gray-400">TPM</span>
+                <div class="mt-2 font-mono text-[24px] font-black leading-none tabular-nums text-slate-900 dark:text-white">
+                  {{ formatTokens(stats.rpm) }}
                 </div>
+                <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">每分钟并发请求</div>
               </div>
-            </div>
-          </div>
 
-          <!-- Avg Response Time -->
-          <div class="card p-4">
-            <div class="flex items-center gap-3">
-              <div class="rounded-lg bg-rose-100 p-2 dark:bg-rose-900/30">
-                <Icon name="clock" size="md" class="text-rose-600 dark:text-rose-400" :stroke-width="2" />
+              <div class="rounded-[18px] border border-[#dce6fb] bg-white/95 p-4 shadow-sm backdrop-blur-md dark:border-dark-700 dark:bg-dark-800/90">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">实时吞吐速率</span>
+                  <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+                </div>
+                <div class="mt-2 font-mono text-[24px] font-black leading-none tabular-nums text-indigo-600 dark:text-indigo-300">
+                  {{ formatTokens(stats.tpm) }}
+                </div>
+                <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">每分钟 Token 吞吐</div>
               </div>
-              <div>
-                <p class="text-xs font-medium text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.avgResponse') }}
-                </p>
-                <p class="text-xl font-bold text-gray-900 dark:text-white">
+
+              <div class="rounded-[18px] border border-[#dce6fb] bg-white/95 p-4 shadow-sm backdrop-blur-md dark:border-dark-700 dark:bg-dark-800/90">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">平均响应</span>
+                  <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                </div>
+                <div class="mt-2 font-mono text-[24px] font-black leading-none tabular-nums text-emerald-600 dark:text-emerald-300">
                   {{ formatDuration(stats.average_duration_ms) }}
-                </p>
-                <p class="text-xs text-gray-500 dark:text-gray-400">
-                  {{ stats.active_users }} {{ t('admin.dashboard.activeUsers') }}
-                </p>
+                </div>
+                <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">端到端平均耗时</div>
               </div>
+
+              <div class="rounded-[18px] border border-[#dce6fb] bg-white/95 p-4 shadow-sm backdrop-blur-md dark:border-dark-700 dark:bg-dark-800/90">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-amber-600 dark:text-amber-400">今日实收</span>
+                  <span class="text-[10.5px] font-semibold text-slate-400">成本 ${{ formatCost(stats.today_account_cost) }}</span>
+                </div>
+                <div class="mt-2 font-mono text-[24px] font-black leading-none tabular-nums text-slate-900 dark:text-white">
+                  ${{ formatCost(stats.today_actual_cost) }}
+                </div>
+                <div class="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">标准价 ${{ formatCost(stats.today_cost) }}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Primary 4-Column Executive KPI Bento Grid -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <!-- KPI 1: Today Cost & Tokens -->
+          <div class="card card-hover flex flex-col justify-between p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-bold text-[#506176] dark:text-slate-400">
+                {{ t('admin.dashboard.todayTokens') }}
+              </span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#2563eb] to-[#4f46e5] text-white shadow-sm">
+                <Icon name="cube" size="sm" />
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-[28px] font-black leading-none tabular-nums text-[#07111f] dark:text-white">
+                {{ formatTokens(stats.today_tokens) }}
+              </span>
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11.5px] font-extrabold text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400" :title="t('admin.dashboard.actual')">
+                ${{ formatCost(stats.today_actual_cost) }}
+              </span>
+            </div>
+            <div class="mt-3 flex items-center justify-between border-t border-[#eef2f8] pt-2.5 text-[11.5px] text-[#64748b] dark:border-dark-700">
+              <span>账号成本 <strong class="text-orange-500">${{ formatCost(stats.today_account_cost) }}</strong></span>
+              <span>标准价 ${{ formatCost(stats.today_cost) }}</span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Total Cost & Tokens -->
+          <div class="card card-hover flex flex-col justify-between p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-bold text-[#506176] dark:text-slate-400">
+                {{ t('admin.dashboard.totalTokens') }}
+              </span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#4f46e5] to-[#7c3aed] text-white shadow-sm">
+                <Icon name="database" size="sm" />
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-[28px] font-black leading-none tabular-nums text-[#07111f] dark:text-white">
+                {{ formatTokens(stats.total_tokens) }}
+              </span>
+              <span class="rounded-full bg-indigo-50 px-2 py-0.5 text-[11.5px] font-extrabold text-[#2563eb] dark:bg-indigo-950/60 dark:text-indigo-300" :title="t('admin.dashboard.actual')">
+                ${{ formatCost(stats.total_actual_cost) }}
+              </span>
+            </div>
+            <div class="mt-3 flex items-center justify-between border-t border-[#eef2f8] pt-2.5 text-[11.5px] text-[#64748b] dark:border-dark-700">
+              <span>账号成本 <strong class="text-orange-500">${{ formatCost(stats.total_account_cost) }}</strong></span>
+              <span>标准价 ${{ formatCost(stats.total_cost) }}</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Requests -->
+          <div class="card card-hover flex flex-col justify-between p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-bold text-[#506176] dark:text-slate-400">
+                {{ t('admin.dashboard.todayRequests') }}
+              </span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#0284c7] to-[#06b6d4] text-white shadow-sm">
+                <Icon name="chart" size="sm" />
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-[28px] font-black leading-none tabular-nums text-[#07111f] dark:text-white">
+                {{ formatNumber(stats.today_requests) }}
+              </span>
+              <span class="text-[12px] font-semibold text-[#64748b]">次</span>
+            </div>
+            <div class="mt-3 flex items-center justify-between border-t border-[#eef2f8] pt-2.5 text-[11.5px] text-[#64748b] dark:border-dark-700">
+              <span>{{ t('common.total') }}请求</span>
+              <strong class="tabular-nums text-[#07111f] dark:text-slate-200">{{ formatNumber(stats.total_requests) }}</strong>
+            </div>
+          </div>
+
+          <!-- KPI 4: Users & API Keys -->
+          <div class="card card-hover flex flex-col justify-between p-5">
+            <div class="flex items-center justify-between">
+              <span class="text-[13px] font-bold text-[#506176] dark:text-slate-400">
+                {{ t('admin.dashboard.users') }} &amp; {{ t('admin.dashboard.apiKeys') }}
+              </span>
+              <span class="flex h-9 w-9 items-center justify-center rounded-[11px] bg-gradient-to-br from-[#059669] to-[#10b981] text-white shadow-sm">
+                <Icon name="users" size="sm" />
+              </span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-[28px] font-black leading-none tabular-nums text-[#07111f] dark:text-white">
+                {{ formatNumber(stats.total_users) }}
+              </span>
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11.5px] font-extrabold text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+                +{{ stats.today_new_users }} 今日
+              </span>
+            </div>
+            <div class="mt-3 flex items-center justify-between border-t border-[#eef2f8] pt-2.5 text-[11.5px] text-[#64748b] dark:border-dark-700">
+              <span>活跃密钥</span>
+              <strong class="tabular-nums text-[#2563eb] dark:text-indigo-400">{{ stats.active_api_keys }} / {{ stats.total_api_keys }}</strong>
             </div>
           </div>
         </div>
 
-        <!-- Quick Actions -->
-        <div class="card p-4">
-          <div class="mb-3 flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-gray-900 dark:text-white">
-              {{ t('admin.dashboard.quickActions') }}
-            </h2>
+        <!-- Upstream Account Pool Health & Compact Filter Bar -->
+        <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
+          <!-- Account Pool Health with Capacity Bar -->
+          <div class="card flex flex-col justify-between gap-3 px-5 py-4 xl:col-span-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#eef2ff] text-[#2563eb] dark:bg-indigo-950 dark:text-indigo-300">
+                  <Icon name="server" size="md" />
+                </span>
+                <div>
+                  <div class="text-[13px] font-extrabold text-[#07111f] dark:text-white">
+                    上游{{ t('admin.dashboard.accounts') }}池健康度
+                  </div>
+                  <div class="mt-0.5 flex items-center gap-2 text-[12px]">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">{{ stats.normal_accounts }} {{ t('common.active') }}</span>
+                    <span v-if="stats.error_accounts > 0" class="font-bold text-rose-500">· {{ stats.error_accounts }} {{ t('common.error') }}</span>
+                    <span class="text-[#64748b]">· 共 {{ stats.total_accounts }} 个节点</span>
+                  </div>
+                </div>
+              </div>
+              <router-link
+                to="/admin/accounts"
+                class="rounded-full bg-[#eef2ff] px-3.5 py-1.5 text-[12px] font-bold text-[#2563eb] transition-colors hover:bg-[#2563eb] hover:text-white dark:bg-indigo-950 dark:text-indigo-300"
+              >
+                调度管理 →
+              </router-link>
+            </div>
+            <div class="space-y-1">
+              <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-dark-800">
+                <div
+                  class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-blue-500 transition-all duration-500"
+                  :style="{
+                    width: `${stats.total_accounts > 0 ? Math.min(100, Math.round((stats.normal_accounts / stats.total_accounts) * 100)) : 100}%`,
+                  }"
+                ></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 dark:text-dark-400">
+                <span>自动健康巡检与异常熔断已开启</span>
+                <span class="font-mono font-semibold text-emerald-600 dark:text-emerald-400">
+                  {{ stats.total_accounts > 0 ? Math.round((stats.normal_accounts / stats.total_accounts) * 100) : 100 }}% 可用
+                </span>
+              </div>
+            </div>
           </div>
-          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
-            <button
-              v-if="canUseBatchImage"
-              type="button"
-              class="group flex items-center gap-3 rounded-lg bg-gray-50 p-3 text-left transition-colors hover:bg-sky-50 dark:bg-dark-800/50 dark:hover:bg-sky-900/20"
-              @click="router.push('/batch-image')"
-            >
-              <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-600 dark:bg-sky-900/30 dark:text-sky-400">
-                <Icon name="sparkles" size="md" :stroke-width="2" />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-sm font-medium text-gray-900 dark:text-white">
-                  {{ t('admin.dashboard.batchImage') }}
-                </span>
-                <span class="block text-xs text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.batchImageDesc') }}
-                </span>
-              </span>
-              <Icon name="chevronRight" size="sm" class="text-gray-400 group-hover:text-sky-500" />
-            </button>
-            <button
-              type="button"
-              class="group flex items-center gap-3 rounded-lg bg-gray-50 p-3 text-left transition-colors hover:bg-emerald-50 dark:bg-dark-800/50 dark:hover:bg-emerald-900/20"
-              @click="router.push('/admin/groups')"
-            >
-              <span class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400">
-                <Icon name="grid" size="md" :stroke-width="2" />
-              </span>
-              <span class="min-w-0 flex-1">
-                <span class="block text-sm font-medium text-gray-900 dark:text-white">
-                  {{ t('admin.dashboard.groupPricing') }}
-                </span>
-                <span class="block text-xs text-gray-500 dark:text-gray-400">
-                  {{ t('admin.dashboard.groupPricingDesc') }}
-                </span>
-              </span>
-              <Icon name="chevronRight" size="sm" class="text-gray-400 group-hover:text-emerald-500" />
-            </button>
+
+          <!-- Date Range & Granularity Toolbar -->
+          <div class="card flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 xl:col-span-7">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="text-[12.5px] font-bold text-[#506176] dark:text-slate-300">{{ t('admin.dashboard.timeRange') }}</span>
+              <DateRangePicker
+                v-model:start-date="startDate"
+                v-model:end-date="endDate"
+                @change="onDateRangeChange"
+              />
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[12.5px] font-bold text-[#506176] dark:text-slate-300">{{ t('admin.dashboard.granularity') }}</span>
+              <div class="w-28">
+                <Select
+                  v-model="granularity"
+                  :options="granularityOptions"
+                  @change="loadChartData"
+                />
+              </div>
+            </div>
           </div>
         </div>
 
         <!-- Charts Section -->
         <div class="space-y-6">
-          <!-- Date Range Filter -->
-          <div class="card p-4">
-            <div class="flex flex-wrap items-center gap-4">
-              <div class="flex items-center gap-2">
-                <span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-                  >{{ t('admin.dashboard.timeRange') }}:</span
-                >
-                <DateRangePicker
-                  v-model:start-date="startDate"
-                  v-model:end-date="endDate"
-                  @change="onDateRangeChange"
-                />
-              </div>
-              <button @click="loadDashboardStats" :disabled="chartsLoading" class="btn btn-secondary">
-                {{ t('common.refresh') }}
-              </button>
-              <div class="ml-auto flex items-center gap-2">
-                <span class="text-sm font-medium text-gray-700 dark:text-gray-300"
-                  >{{ t('admin.dashboard.granularity') }}:</span
-                >
-                <div class="w-28">
-                  <Select
-                    v-model="granularity"
-                    :options="granularityOptions"
-                    @change="loadChartData"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
           <!-- Charts Grid -->
           <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <ModelDistributionChart
@@ -555,7 +566,7 @@ const userTrendChartData = computed(() => {
     '#ef4444',
     '#8b5cf6',
     '#ec4899',
-    '#14b8a6',
+    '#0284c7',
     '#f97316',
     '#6366f1',
     '#84cc16',
@@ -773,5 +784,3 @@ onMounted(() => {
 })
 </script>
 
-<style scoped>
-</style>

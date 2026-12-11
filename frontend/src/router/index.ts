@@ -40,6 +40,78 @@ const routes: RouteRecordRaw[] = [
     }
   },
   {
+    path: '/use-cases',
+    name: 'UseCasesHub',
+    component: () => import('@/views/use-cases/UseCasesHubView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: '行业方案'
+    }
+  },
+  {
+    path: '/use-cases/:slug',
+    name: 'UseCaseDetail',
+    component: () => import('@/views/use-cases/UseCaseDetailView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: '行业方案详情'
+    }
+  },
+  {
+    path: '/partner',
+    name: 'Partner',
+    component: () => import('@/views/PartnerView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: '招商加盟'
+    }
+  },
+  {
+    path: '/docs',
+    name: 'Docs',
+    component: () => import('@/views/DocsView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: '快速接入文档'
+    }
+  },
+  {
+    path: '/legal/:section?',
+    name: 'Legal',
+    component: () => import('@/views/LegalView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: '合规与法律条款'
+    }
+  },
+  {
+    path: '/create',
+    name: 'AiCreate',
+    component: () => import('@/views/AiCreateView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'AI 创作'
+    }
+  },
+  {
+    path: '/chat',
+    name: 'AiChat',
+    component: () => import('@/views/AiChatView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: 'AI 对话'
+    }
+  },
+  {
+    path: '/download',
+    name: 'Download',
+    component: () => import('@/views/DownloadView.vue'),
+    meta: {
+      requiresAuth: false,
+      title: '客户端下载'
+    }
+  },
+  {
     path: '/login',
     name: 'Login',
     component: () => import('@/views/auth/LoginView.vue'),
@@ -164,15 +236,6 @@ const routes: RouteRecordRaw[] = [
     meta: {
       requiresAuth: false,
       title: 'Key Usage',
-    }
-  },
-  {
-    path: '/legal/:documentId',
-    name: 'LegalDocument',
-    component: () => import('@/views/public/LegalDocumentView.vue'),
-    meta: {
-      requiresAuth: false,
-      title: 'Legal Document'
     }
   },
   {
@@ -435,6 +498,16 @@ const routes: RouteRecordRaw[] = [
       title: 'Admin Dashboard',
       titleKey: 'admin.dashboard.title',
       descriptionKey: 'admin.dashboard.description'
+    }
+  },
+  {
+    path: '/admin/partners',
+    name: 'AdminPartners',
+    component: () => import('@/views/admin/AdminPartnersView.vue'),
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true,
+      title: '招商与白标管理'
     }
   },
   {

@@ -1,6 +1,32 @@
 <template>
   <AppLayout>
     <div class="space-y-4">
+      <!-- Commercial Orders Banner -->
+      <section
+        class="relative overflow-hidden rounded-[22px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-5 text-slate-900 shadow-[0_18px_42px_-28px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white"
+      >
+        <div class="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-[11px] font-bold text-[#2563eb] dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+              交易流水 · 可查可溯
+            </span>
+            <h2 class="mt-2 text-xl font-black tracking-tight text-slate-900 dark:text-white">
+              我的充值与订阅订单
+            </h2>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              集中查看全部历史充值与套餐购买记录，支持待支付订单取消及合规退款申请。
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary btn-sm shrink-0 rounded-xl px-4 text-xs font-bold"
+            @click="router.push('/purchase')"
+          >
+            前往在线充值
+          </button>
+        </div>
+      </section>
+
       <!-- Filters -->
       <div class="card p-4">
         <div class="flex flex-wrap items-center gap-3">

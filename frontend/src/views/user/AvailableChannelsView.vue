@@ -1,5 +1,30 @@
 <template>
   <AppLayout>
+    <section
+      class="relative mb-5 overflow-hidden rounded-[22px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-5 text-slate-900 shadow-[0_18px_42px_-28px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white"
+    >
+      <div class="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
+            多路算力实时调度
+          </span>
+          <h2 class="mt-2 text-xl font-black tracking-tight text-slate-900 dark:text-white">
+            可用渠道与分组费率
+          </h2>
+          <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+            查看当前账号可调用的模型分组、协议类型与倍率说明，创建 API 密钥时可直接绑定对应分组。
+          </p>
+        </div>
+        <router-link
+          to="/monitor"
+          class="btn btn-secondary btn-sm shrink-0 rounded-xl px-4 text-xs font-bold"
+        >
+          查看节点健康监控 →
+        </router-link>
+      </div>
+    </section>
+
     <TablePageLayout>
       <template #filters>
         <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-start">
@@ -88,8 +113,7 @@ const filteredChannels = computed(() => {
   return channels.value
     .map((ch) => {
       const nameHit = ch.name.toLowerCase().includes(q)
-      const descHit = (ch.description || '').toLowerCase().includes(q)
-      if (nameHit || descHit) return ch
+      if (nameHit) return ch
       const matchingSections = ch.platforms.filter(
         (p) =>
           p.platform.toLowerCase().includes(q) ||

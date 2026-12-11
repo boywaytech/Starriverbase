@@ -1,5 +1,17 @@
 <template>
   <AppLayout>
+    <section class="relative mb-5 overflow-hidden rounded-[20px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-4 text-slate-900 shadow-[0_14px_34px_-24px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black tracking-tight text-slate-900 dark:text-white">上游账号池调度中心</h2>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">集中管理多平台算力凭证、健康状态、并发权重与自动容灾策略。</p>
+        </div>
+        <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+          自动健康巡检已开启
+        </span>
+      </div>
+    </section>
+
     <TablePageLayout>
       <template #filters>
         <div class="flex flex-wrap-reverse items-start justify-between gap-3">

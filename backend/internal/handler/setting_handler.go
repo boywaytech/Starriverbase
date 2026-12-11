@@ -43,6 +43,30 @@ func (h *SettingHandler) GetPublicSettings(c *gin.Context) {
 		return
 	}
 
+	// Host-based white-label resolution for partner domains
+	siteName := settings.SiteName
+	siteLogo := settings.SiteLogo
+	siteSubtitle := settings.SiteSubtitle
+	contactInfo := settings.ContactInfo
+	reqHost := c.GetHeader("X-Forwarded-Host")
+	if reqHost == "" {
+		reqHost = c.Request.Host
+	}
+	if tenant := ResolvePartnerTenantByHost(reqHost); tenant != nil {
+		if tenant.BrandName != "" {
+			siteName = tenant.BrandName
+		}
+		if tenant.SiteLogo != "" {
+			siteLogo = tenant.SiteLogo
+		}
+		if tenant.SiteSubtitle != "" {
+			siteSubtitle = tenant.SiteSubtitle
+		}
+		if tenant.ContactInfo != "" {
+			contactInfo = tenant.ContactInfo
+		}
+	}
+
 	response.Success(c, dto.PublicSettings{
 		RegistrationEnabled:                 settings.RegistrationEnabled,
 		EmailVerifyEnabled:                  settings.EmailVerifyEnabled,
@@ -68,11 +92,11 @@ func (h *SettingHandler) GetPublicSettings(c *gin.Context) {
 		AliyunCaptchaSceneID:                settings.AliyunCaptchaSceneID,
 		AliyunCaptchaPrefix:                 settings.AliyunCaptchaPrefix,
 		AliyunCaptchaRegion:                 settings.AliyunCaptchaRegion,
-		SiteName:                            settings.SiteName,
-		SiteLogo:                            settings.SiteLogo,
-		SiteSubtitle:                        settings.SiteSubtitle,
+		SiteName:                            siteName,
+		SiteLogo:                            siteLogo,
+		SiteSubtitle:                        siteSubtitle,
 		APIBaseURL:                          settings.APIBaseURL,
-		ContactInfo:                         settings.ContactInfo,
+		ContactInfo:                         contactInfo,
 		DocURL:                              settings.DocURL,
 		HomeContent:                         settings.HomeContent,
 		CompactHomeEnabled:                  settings.CompactHomeEnabled,

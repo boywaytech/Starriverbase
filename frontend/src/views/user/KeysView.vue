@@ -1,5 +1,107 @@
 <template>
   <AppLayout>
+    <!-- Commercial Developer API Keys Workbench Hero -->
+    <section
+      class="relative mb-5 overflow-hidden rounded-[24px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] p-6 text-slate-900 shadow-[0_20px_48px_-28px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white sm:p-7"
+    >
+      <div class="pointer-events-none absolute -right-16 -top-20 h-60 w-60 rounded-full bg-blue-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-20 left-1/4 h-52 w-52 rounded-full bg-indigo-500/10 blur-3xl"></div>
+
+      <div class="relative z-10 grid gap-6 lg:grid-cols-12 lg:items-center">
+        <!-- Left: Commercial Positioning & Live Key Summary -->
+        <div class="space-y-4 lg:col-span-7">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-0.5 text-[11px] font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+              <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500"></span>
+              <span>统一鉴权网关 · 实时生效</span>
+            </span>
+            <span class="rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:border-blue-500/30 dark:bg-blue-500/15 dark:text-blue-200">
+              支持分组限额 · 随时启停与重置
+            </span>
+          </div>
+
+          <div>
+            <h2 class="text-[22px] font-black tracking-tight text-slate-900 dark:text-white sm:text-[25px]">
+              API 密钥管理工作台
+            </h2>
+            <p class="mt-1.5 max-w-2xl text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-300">
+              按项目、环境或开发工具分别创建独立密钥，支持自定义额度上限与到期时间。将接口地址与密钥填入客户端，30 秒即可开始调用全平台前沿大模型。
+            </p>
+          </div>
+
+          <!-- 3-Stat Compact Strip -->
+          <div class="flex flex-wrap items-center gap-3 pt-0.5">
+            <div class="flex items-center gap-2 rounded-xl border border-[#dce6fb] bg-white/95 px-3.5 py-2 shadow-xs dark:border-dark-700 dark:bg-dark-800/90">
+              <span class="text-xs text-slate-500 dark:text-dark-400">密钥总数</span>
+              <span class="font-mono text-base font-black text-slate-900 tabular-nums dark:text-white">{{ pagination.total }}</span>
+            </div>
+            <div class="flex items-center gap-2 rounded-xl border border-[#dce6fb] bg-white/95 px-3.5 py-2 shadow-xs dark:border-dark-700 dark:bg-dark-800/90">
+              <span class="text-xs text-slate-500 dark:text-dark-400">当前启用</span>
+              <span class="font-mono text-base font-black text-emerald-600 tabular-nums dark:text-emerald-400">{{ activeKeysCount }}</span>
+            </div>
+            <router-link
+              to="/purchase"
+              class="inline-flex h-[38px] items-center gap-1.5 rounded-xl border border-[#d6e3ff] bg-[#eff4ff] px-3.5 text-xs font-bold text-[#2563eb] transition-colors hover:bg-[#dfeaff] dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300"
+            >
+              <Icon name="creditCard" size="xs" />
+              <span>余额不足？立即充值 →</span>
+            </router-link>
+          </div>
+        </div>
+
+        <!-- Right: Quick Client Integration Card -->
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border border-[#dce6fb] bg-white/95 p-4 shadow-[0_14px_34px_-22px_rgba(37,99,235,0.28)] backdrop-blur-md dark:border-dark-700 dark:bg-dark-800/90 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-white">
+                <Icon name="terminal" size="xs" class="text-blue-600 dark:text-blue-400" />
+                快捷接口配置
+              </span>
+              <div class="inline-flex rounded-xl bg-slate-100 p-0.5 dark:bg-dark-900">
+                <button
+                  v-for="tab in quickProtocolTabs"
+                  :key="tab.id"
+                  type="button"
+                  class="rounded-lg px-2.5 py-1 text-[11px] font-semibold transition"
+                  :class="
+                    activeQuickProtocol === tab.id
+                      ? 'bg-white text-blue-600 shadow-sm dark:bg-dark-700 dark:text-blue-300'
+                      : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+                  "
+                  @click="activeQuickProtocol = tab.id"
+                >
+                  {{ tab.label }}
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-3 flex items-center gap-2 rounded-xl border border-[#dce6fb] bg-[#f7faff] px-3 py-2 font-mono text-xs dark:border-dark-700 dark:bg-dark-900">
+              <span class="shrink-0 font-bold text-blue-600 dark:text-blue-400">{{ quickProtocolConfig.envKey }}</span>
+              <span class="min-w-0 flex-1 truncate text-slate-700 dark:text-slate-200">{{ quickProtocolConfig.endpoint }}</span>
+              <button
+                type="button"
+                class="shrink-0 rounded-lg bg-blue-50 px-2.5 py-1 font-sans text-[11px] font-bold text-blue-700 transition-colors hover:bg-blue-100 dark:bg-blue-500/20 dark:text-blue-300"
+                @click="copyQuickEndpoint"
+              >
+                {{ copiedQuickEndpoint ? '已复制 ✓' : '复制' }}
+              </button>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-dark-400">
+              <span class="truncate">{{ quickProtocolConfig.hint }}</span>
+              <button
+                type="button"
+                class="shrink-0 font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                @click="copyQuickSnippet"
+              >
+                {{ copiedQuickSnippet ? '已复制配置 ✓' : '复制环境变量' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <TablePageLayout>
       <template #filters>
         <div class="flex flex-col gap-3">
@@ -218,7 +320,7 @@
                   class="inline-block h-3 w-14 animate-pulse rounded bg-gray-200 dark:bg-dark-600"
                 />
                 <span v-else-if="usageStats[row.id]" class="font-medium text-gray-900 dark:text-white">
-                  ${{ usageStats[row.id].today_actual_cost.toFixed(4) }}
+                  {{ usageStats[row.id].today_actual_cost.toFixed(4) }} Credits
                 </span>
                 <span v-else :title="t('usage.statsUnavailable')">—</span>
               </div>
@@ -229,7 +331,7 @@
                   class="inline-block h-3 w-14 animate-pulse rounded bg-gray-200 dark:bg-dark-600"
                 />
                 <span v-else-if="usageStats[row.id]" class="font-medium text-gray-900 dark:text-white">
-                  ${{ usageStats[row.id].total_actual_cost.toFixed(4) }}
+                  {{ usageStats[row.id].total_actual_cost.toFixed(4) }} Credits
                 </span>
                 <span v-else :title="t('usage.statsUnavailable')">—</span>
               </div>
@@ -243,7 +345,7 @@
                     row.quota_used >= row.quota * 0.8 ? 'text-yellow-500' :
                     'text-gray-900 dark:text-white'
                   ]">
-                    ${{ row.quota_used?.toFixed(2) || '0.00' }} / ${{ row.quota?.toFixed(2) }}
+                    {{ row.quota_used?.toFixed(2) || '0.00' }} / {{ row.quota?.toFixed(2) }} Credits
                   </span>
                 </div>
                 <div class="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-gray-200 dark:bg-dark-600">
@@ -1421,6 +1523,53 @@ const selectedKey = ref<ApiKey | null>(null)
 const copiedKeyId = ref<number | null>(null)
 const groupSelectorKeyId = ref<number | null>(null)
 const publicSettings = ref<PublicSettings | null>(null)
+
+// Quick client integration helpers for the top commercial workbench banner
+const activeKeysCount = computed(() => apiKeys.value.filter((k) => k.status === 'active').length)
+const quickApiOrigin = computed(() => {
+  const configured = (publicSettings.value?.api_base_url || '').trim().replace(/\/v1\/?$/, '').replace(/\/+$/, '')
+  return configured || (typeof window !== 'undefined' && window.location?.origin ? window.location.origin : 'https://api.example.com')
+})
+const quickProtocolTabs = [
+  { id: 'openai' as const, label: 'OpenAI 兼容' },
+  { id: 'anthropic' as const, label: 'Anthropic' },
+  { id: 'claudeCode' as const, label: 'Claude Code' },
+]
+const activeQuickProtocol = ref<'openai' | 'anthropic' | 'claudeCode'>('openai')
+const quickProtocolConfig = computed(() => {
+  if (activeQuickProtocol.value === 'anthropic' || activeQuickProtocol.value === 'claudeCode') {
+    return {
+      envKey: 'ANTHROPIC_BASE_URL',
+      keyVar: 'ANTHROPIC_AUTH_TOKEN',
+      endpoint: quickApiOrigin.value,
+      hint: activeQuickProtocol.value === 'claudeCode' ? '适配 Claude Code 终端与长上下文缓存' : '原生支持 Anthropic 协议',
+    }
+  }
+  return {
+    envKey: 'OPENAI_BASE_URL',
+    keyVar: 'OPENAI_API_KEY',
+    endpoint: `${quickApiOrigin.value}/v1`,
+    hint: '适配 Cursor、Codex 与全部 OpenAI 兼容客户端',
+  }
+})
+const copiedQuickEndpoint = ref(false)
+const copiedQuickSnippet = ref(false)
+function copyQuickEndpoint() {
+  if (typeof navigator !== 'undefined' && navigator.clipboard) {
+    navigator.clipboard.writeText(quickProtocolConfig.value.endpoint).catch(() => {})
+  }
+  copiedQuickEndpoint.value = true
+  setTimeout(() => { copiedQuickEndpoint.value = false }, 1800)
+}
+function copyQuickSnippet() {
+  const cfg = quickProtocolConfig.value
+  const snippet = `export ${cfg.envKey}="${cfg.endpoint}"\nexport ${cfg.keyVar}="sk-your-api-key"`
+  if (typeof navigator !== 'undefined' && navigator.clipboard) {
+    navigator.clipboard.writeText(snippet).catch(() => {})
+  }
+  copiedQuickSnippet.value = true
+  setTimeout(() => { copiedQuickSnippet.value = false }, 1800)
+}
 const dropdownRef = ref<HTMLElement | null>(null)
 const columnDropdownRef = ref<HTMLElement | null>(null)
 const dropdownPosition = ref<{ top?: number; bottom?: number; left: number } | null>(null)

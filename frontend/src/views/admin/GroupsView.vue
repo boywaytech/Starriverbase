@@ -1,5 +1,14 @@
 <template>
   <AppLayout>
+    <section class="relative mb-5 overflow-hidden rounded-[20px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-4 text-slate-900 shadow-[0_14px_34px_-24px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black tracking-tight text-slate-900 dark:text-white">模型分组与定价策略</h2>
+          <p class="mt-0.5 text-xs text-slate-600 dark:text-slate-300">配置各模型路由分组、计费倍率、高峰期策略及代理渠道专属价格体系。</p>
+        </div>
+      </div>
+    </section>
+
     <TablePageLayout>
       <template #filters>
         <div

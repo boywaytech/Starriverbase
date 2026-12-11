@@ -1,6 +1,31 @@
 <template>
   <AppLayout>
     <div class="space-y-6">
+      <!-- Commercial Usage Analytics Header -->
+      <section
+        class="relative overflow-hidden rounded-[22px] border border-[#dce6fb] bg-gradient-to-br from-white via-[#f7faff] to-[#edf3ff] px-6 py-5 text-slate-900 shadow-[0_18px_42px_-28px_rgba(37,99,235,0.2)] dark:border-dark-700 dark:from-dark-900 dark:via-dark-900 dark:to-dark-800 dark:text-white"
+      >
+        <div class="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-[11px] font-bold text-[#2563eb] dark:border-indigo-500/30 dark:bg-indigo-500/15 dark:text-indigo-300">
+              透明计费 · 实时对账
+            </span>
+            <h2 class="mt-2 text-xl font-black tracking-tight text-slate-900 dark:text-white">
+              用量账单与调用明细
+            </h2>
+            <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">
+              精准追踪每一次模型请求的输入/输出 Token 消耗、缓存命中节省与扣费流水，支持按时间、模型与密钥多维筛选导出。
+            </p>
+          </div>
+          <router-link
+            to="/purchase"
+            class="btn btn-primary btn-sm shrink-0 rounded-xl px-4 text-xs font-bold"
+          >
+            补充账户余额
+          </router-link>
+        </div>
+      </section>
+
       <UsageStatsCards v-if="usageStats" :stats="usageStats" :show-account-cost="false" :strike-standard-cost="true" />
 
       <p v-else class="card p-4 text-sm text-gray-500" role="status">

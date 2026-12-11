@@ -68,6 +68,14 @@ export function resolveRouteDocumentTitle(
   customMenuItems: CustomMenuItem[] = [],
   options: RouteTitleOptions = {},
 ): string {
+  if (route.name === 'Home') {
+    const trimmed = typeof siteName === 'string' ? siteName.trim() : ''
+    if (!trimmed || trimmed === 'Sub2API' || trimmed.includes('星河基座') || trimmed.includes('乌镇')) {
+      return '星河基座AI（Starriverbase）— 全模型中转站'
+    }
+    return `${trimmed} — 全模型中转站`
+  }
+
   const id = typeof route.params.id === 'string' ? route.params.id : ''
   const menuItem = route.name === 'CustomPage' && id
     ? customMenuItems.find((item) => item.id === id)

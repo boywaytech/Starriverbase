@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+Allow: /home
+Allow: /create
+Allow: /chat
+Allow: /partner
+Allow: /docs
+Allow: /download
+Allow: /use-cases
+Allow: /legal/
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /keys
+Disallow: /usage
+Disallow: /payment
+Disallow: /redeem
+Disallow: /profile

@@ -29,10 +29,10 @@ function isSafeImageUrl(value: string): boolean {
 function injectBranding(html: string, config: { site_name?: string; site_logo?: string }): string {
   let brandedHtml = html
   const siteName = config.site_name?.trim()
-  if (siteName) {
+  if (siteName && siteName !== 'Sub2API' && !siteName.includes('星河基座')) {
     brandedHtml = brandedHtml.replace(
       /<title>[^<]*<\/title>/i,
-      `<title>${escapeHtml(siteName)} - AI API Gateway</title>`,
+      `<title>${escapeHtml(siteName)} — 全模型中转站</title>`,
     )
   }
 
@@ -160,7 +160,9 @@ export default defineConfig(({ mode }) => {
         },
         '/v1': {
           target: backendUrl,
-          changeOrigin: true
+          changeOrigin: true,
+          timeout: 300000,
+          proxyTimeout: 300000
         },
         '/setup': {
           target: backendUrl,
