@@ -1,107 +1,48 @@
-# Security Policy
+# 安全策略（Security Policy）
 
-[English](#english) | [中文](#中文)
+## 支持的版本（Supported Versions）
 
-## English
+我们持续为最新发布的稳定版本提供安全更新与漏洞修复：
 
-### Reporting a Vulnerability
+| 版本 | 是否支持安全更新 |
+| --- | :---: |
+| `v1.x`（最新主分支 `main`） | ✅ 支持 |
+| `< v1.0` | ❌ 不再维护 |
 
-**Please do not report security vulnerabilities through public GitHub issues, pull requests, or discussions.**
+---
 
-Report them privately through GitHub's private vulnerability reporting:
+## 如何报告安全漏洞（Reporting a Vulnerability）
 
-**[Report a vulnerability](https://github.com/Wei-Shaw/sub2api/security/advisories/new)**
+如果你在使用或审计 **Starriverbase（星河基座开源版）** 时发现了任何安全隐患（包括但不限于鉴权绕过、密钥泄露、SQL 注入、SSRF、XSS 或支付回调校验漏洞），**请勿直接在公开的 GitHub Issues 中披露漏洞细节**。
 
-(Repository → **Security** tab → **Report a vulnerability**.) Only the maintainers can see the report, and the advisory becomes the place to discuss, fix, and eventually publish the issue.
+请通过以下任意方式私密联系维护团队：
 
-If you cannot use GitHub private vulnerability reporting, email **dev@sub2api.org** instead, with `[Security]` in the subject line.
+1. **GitHub Private Security Advisory（推荐）**：
+   直接在仓库页面点击 **Security → Advisories → Report a vulnerability** 提交私密报告；
+2. **开源交流群私聊群主 / 管理员**：
+   加入 **星河基座开源交流群（QQ 群号：`748844582`）** 并私聊管理员反馈；
+3. **安全联系邮箱**：
+   发送邮件至 `security@starriverbase.com`。
 
-A useful report includes:
+### 报告建议包含以下信息
+- 漏洞类型及影响范围；
+- 最小可复现步骤或 PoC 说明；
+- 涉及的受影响版本或代码位置；
+- 如有修复建议，欢迎一并附上。
 
-- The affected component and version (release tag or commit)
-- Impact: what an attacker can do and which privileges they need
-- Minimal reproduction steps or a proof of concept
-- Any non-default configuration required to trigger the issue
-- A suggested fix, if you have one
+---
 
-### Supported Versions
+## 响应与修复流程
 
-Sub2API releases frequently, and fixes ship in a new release rather than being backported.
+- **确认受理**：我们通常会在 **48 小时内** 确认收到你的漏洞报告；
+- **修复发布**：高危漏洞将优先排查并在确认后尽快发布补丁版本（常规功能与安全迭代固定于每周日 20:00 UTC+8 发布，紧急高危漏洞随时热修）；
+- **致谢**：在补丁发布后，经报告者同意，我们会在 Release Notes 中公开致谢。
 
-| Version | Supported |
-| ------- | --------- |
-| Latest release | ✅ |
-| Older releases | ❌ |
+---
 
-Please confirm that the issue reproduces on the latest release or on `main` before reporting.
+## 自建部署安全建议
 
-### Scope
-
-In scope: the Sub2API backend, frontend, official Docker images, and deployment files in this repository.
-
-Usually out of scope:
-
-- Issues that require already-compromised admin credentials or server access
-- Risks arising from explicitly weakening documented security settings (for example, disabling `security.url_allowlist`)
-- Vulnerabilities in upstream AI providers or third-party dependencies with no Sub2API-specific impact (please report those upstream)
-- Missing best-practice headers or scanner output without a demonstrated impact
-
-### Disclosure Process
-
-1. We acknowledge the report and assess its validity and severity.
-2. We develop a fix privately in the advisory and may ask you to verify it.
-3. We publish a release containing the fix, then publish the GitHub Security Advisory (with a CVE when applicable), crediting you unless you prefer to stay anonymous.
-
-Please keep details private until the advisory is published. This is a volunteer-maintained project, so response times are best effort.
-
-## 中文
-
-### 报告漏洞
-
-**请不要通过公开的 Issue、Pull Request 或 Discussion 报告安全漏洞。**
-
-请使用 GitHub 私密漏洞报告功能提交：
-
-**[提交漏洞报告](https://github.com/Wei-Shaw/sub2api/security/advisories/new)**
-
-（仓库 → **Security** 标签页 → **Report a vulnerability**。）报告仅维护者可见，后续的讨论、修复与公告发布都在该安全公告中进行。
-
-如果无法使用 GitHub 私密漏洞报告，也可以发送邮件至 **dev@sub2api.org**，邮件标题请注明 `[Security]`。
-
-报告中建议包含：
-
-- 受影响的组件与版本（Release tag 或 commit）
-- 影响：攻击者能做什么、需要什么权限
-- 最小复现步骤或 PoC
-- 触发问题所需的非默认配置
-- 修复建议（如有）
-
-### 支持的版本
-
-Sub2API 发版频繁，安全修复随新版本发布，不向旧版本回移。
-
-| 版本 | 是否支持 |
-| ---- | -------- |
-| 最新 Release | ✅ |
-| 更早的版本 | ❌ |
-
-报告前请先确认问题在最新 Release 或 `main` 上仍可复现。
-
-### 范围
-
-范围内：本仓库中的 Sub2API 后端、前端、官方 Docker 镜像与部署文件。
-
-通常不在范围内：
-
-- 需要事先已掌握管理员凭据或服务器权限才能利用的问题
-- 因主动关闭文档中的安全配置（如关闭 `security.url_allowlist`）而产生的风险
-- 上游 AI 服务商或第三方依赖自身的漏洞，且对 Sub2API 无特定影响（请向上游报告）
-- 仅缺少最佳实践响应头或扫描器输出，但未证明实际影响
-
-### 披露流程
-
-1. 我们确认收到报告，并评估其有效性与严重程度。
-2. 我们在安全公告中私下开发修复，可能请你协助验证。
-3. 我们先发布包含修复的版本，再公开 GitHub 安全公告（适用时申请 CVE），并致谢报告者（如你希望匿名则不署名）。
-
-在公告发布前请勿公开漏洞细节。本项目由志愿者维护，响应时间尽力而为。
+开源用户私有化部署时，强烈建议遵循以下最佳实践：
+1. **立即修改默认管理员密码**，并启用 TOTP 二次验证；
+2. **禁止将数据库（`5432`）、Redis（`6379`）及后端端口（`8080`）直接暴露公网**，统一通过 Caddy / Nginx 反向代理并强制开启 HTTPS；
+3. **定期备份 PostgreSQL 数据库与 `config.yaml` 加密密钥**，切勿将包含真实密钥的配置文件提交至公开仓库。
