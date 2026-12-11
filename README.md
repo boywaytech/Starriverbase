@@ -19,6 +19,16 @@
 **星河基座 AI（Starriverbase）** 是基于 Go 高并发网关与 Vue 3 商业化前端打造的一站式大模型 API 聚合与订阅分发平台。  
 面向个人开发者、研发团队、企业采购与白标代理商，提供**免代理低延迟直连、多平台包月订阅、原生 AI 对话与生图工作台、多租户白标分销**等完整商业闭环能力。
 
+<br />
+
+<div align="center">
+
+| 扫码加入交流群 | 💬 星河基座开源交流群（技术答疑 / 商业合作） |
+| :---: | :--- |
+| <img src="./docs/screenshots/qq-group.jpg" alt="星河基座开源交流群" width="160" /> | **QQ 群号：`748844582`** <br /><br />遇到本地部署、Docker 上线、上游渠道对接或白标域名配置等技术问题，欢迎直接进群交流！<br /><br />- 🛠️ **部署答疑**：Linux 单二进制 / Docker Compose / Caddy 自动 HTTPS<br />- 🔌 **渠道对接**：Claude / OpenAI / Gemini / Grok / DeepSeek / 生图接入<br />- 🚀 **版本动态**：第一时间获取定制版 Codex 客户端与新版本更新<br />- 🌐 **线上体验**：[https://starriverbase.com](https://starriverbase.com) |
+
+</div>
+
 ---
 
 ## 🚀 核心亮点
@@ -123,20 +133,6 @@ go build -tags embed -o bin/sub2api ./cmd/server
 # 交叉编译 Linux amd64 生产包
 GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -tags embed -ldflags "-s -w" -o bin/sub2api-linux-amd64 ./cmd/server
 ```
-
----
-
-## 💬 技术交流与社区支持
-
-如果在本地部署、Docker 上线、上游渠道对接、白标域名配置或使用过程中遇到任何技术问题，欢迎扫码加入 **星河基座开源交流群** 与我们直接沟通：
-
-<div align="center">
-  <img src="./docs/screenshots/qq-group.jpg" alt="星河基座开源交流群" width="240" />
-  <br />
-  <strong>星河基座开源交流群 · QQ 群号：<code>748844582</code></strong>
-  <br />
-  <sub>部署答疑 · 渠道对接交流 · 版本更新动态 · 商业白标合作</sub>
-</div>
 
 ---
 
