@@ -68,7 +68,22 @@
 
 ![招商加盟与实时白标品牌预览](./docs/screenshots/partner.png)
 
-### 6. 单一二进制部署 & 轻量高效
+![后台白标代理与招商管控中心](./docs/screenshots/admin-partners.png)
+
+### 6. 蓝白商业化控制台与管理后台全面重构
+- **统一亮色蓝白商业视觉**：彻底告别传统深色/简陋后台，采用统一高质感蓝白商业卡片、单栏/悬浮迷你 Dock 导航与丝滑入场动效；
+- **全中文 Credits 计量体系**：用户端统一以 `可用 Credits` 直观展示余额与消费明细，去除冗余英文切换；
+- **商业化闭环工作台**：深度重构 **管理员仪表盘**、**订阅与账单中心（月付 / 季付 8 折 / 年付 6 折）** 与 **邀请返利中心（含实时收益测算器与分销等级矩阵）**。
+
+| 管理后台商业化仪表盘（悬浮 Dock） | 用户端订阅与账单中心（`/purchase`） |
+| :---: | :---: |
+| ![管理后台仪表盘](./docs/screenshots/admin-dashboard.png) | ![用户端订阅中心](./docs/screenshots/console-purchase.png) |
+
+| 用户端邀请返利中心（`/affiliate`） | |
+| :---: | :---: |
+| ![邀请返利中心](./docs/screenshots/console-affiliate.png) | |
+
+### 7. 单一二进制部署 & 轻量高效
 - 前端构建产物直接嵌入 Go 二进制文件（`go build -tags embed`），生产服务器无需 Node.js 环境；
 - **2 核 4G** 云服务器即可稳定运行（PostgreSQL 16 + Redis 7 + Caddy 2 + Sub2API）。
 
