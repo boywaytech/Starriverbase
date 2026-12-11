@@ -126,6 +126,20 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -tags embed -ldflags "-s -w" -o b
 
 ---
 
+## 💬 技术交流与社区支持
+
+如果在本地部署、Docker 上线、上游渠道对接、白标域名配置或使用过程中遇到任何技术问题，欢迎扫码加入 **星河基座开源交流群** 与我们直接沟通：
+
+<div align="center">
+  <img src="./docs/screenshots/qq-group.jpg" alt="星河基座开源交流群" width="240" />
+  <br />
+  <strong>星河基座开源交流群 · QQ 群号：<code>748844582</code></strong>
+  <br />
+  <sub>部署答疑 · 渠道对接交流 · 版本更新动态 · 商业白标合作</sub>
+</div>
+
+---
+
 ## 📄 运营主体
 
 © 2026 **星河基座（浙江）人工智能应用软件有限公司**
