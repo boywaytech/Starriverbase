@@ -31,6 +31,14 @@
 | :---: | :---: |
 | ![AI 创作工作台](./docs/screenshots/create.png) | ![招商加盟与白标代理](./docs/screenshots/partner.png) |
 
+| AI 对话操练场（全模型流式对话） | 实时模型覆盖矩阵与悬停气泡 |
+| :---: | :---: |
+| ![AI 对话操练场](./docs/screenshots/chat.png) | ![模型覆盖气泡](./docs/screenshots/models.png) |
+
+| 交互式快速接入文档 | 定制版 Codex 客户端下载预告 |
+| :---: | :---: |
+| ![快速接入文档](./docs/screenshots/docs.png) | ![客户端下载](./docs/screenshots/download.png) |
+
 ---
 
 ## 🚀 核心亮点
