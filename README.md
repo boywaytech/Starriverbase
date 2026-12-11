@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./docs/screenshots/banner.jpg" alt="星河基座 AI（Starriverbase）" width="100%" />
+
 # 星河基座 AI（Starriverbase）
 
 **企业级全模型 API 聚合中转站 · 多平台订阅制 SaaS · 原生 AI 对话与 AI 创作工作台 · 白标代理系统**
