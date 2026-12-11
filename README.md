@@ -23,17 +23,16 @@
 
 <div align="center">
 
-| 扫码加入交流群 | 💬 星河基座开源交流群（技术答疑 / 商业合作） |
+| 扫码加入交流群 | 💬 星河基座开源交流群（技术交流 / 部署答疑） |
 | :---: | :--- |
-| <img src="./docs/screenshots/qq-group.jpg" alt="星河基座开源交流群" width="160" /> | **QQ 群号：`748844582`** <br /><br />部署上线、渠道对接或白标配置等技术问题，欢迎进群交流！<br /><br />- 🛠️ **部署答疑**：Linux 单二进制 / Docker Compose / Caddy 自动 HTTPS<br />- 🔌 **渠道对接**：Claude / OpenAI / Gemini / Grok / DeepSeek / 生图接入<br />- 🚀 **版本动态**：第一时间获取定制版 Codex 客户端与新版本更新<br />- 🌐 **线上体验**：[https://starriverbase.com](https://starriverbase.com) |
+| <img src="./docs/screenshots/qq-group.jpg" alt="星河基座开源交流群" width="160" /> | **QQ 群号：`748844582`** <br /><br />部署上线、渠道对接或二次开发等技术问题，欢迎进群交流！<br /><br />- 🛠️ **部署答疑**：Linux 单二进制 / Docker Compose / Caddy 自动 HTTPS<br />- 🔌 **渠道对接**：Claude / OpenAI / Gemini / Grok / DeepSeek / 生图接入<br />- 🚀 **版本动态**：第一时间获取定制版 Codex 客户端与新版本更新<br />- 🌐 **在线演示**：[https://starriverbase.com](https://starriverbase.com)（演示站点） |
 
 </div>
 
 > **🗓️ 版本更新计划｜每周日晚上 20:00（UTC+8）固定迭代发布**
 > - **模型与协议同步**：第一时间跟进主流大模型新版本、多模态接口与上游兼容性优化；
 > - **商业化能力打磨**：持续升级订阅计费、支付通道、白标代理与前后台交互体验；
-> - **客户端与生态推进**：稳步推进星河定制版 Codex 客户端、AI 对话与 AI 创作工作台迭代；
-> - 💡 有功能建议或 Bug 反馈？欢迎随时在 QQ 群（`748844582`）或 GitHub Issues 留言，优先排期进本周日更新！
+> - **客户端与生态推进**：稳步推进星河定制版 Codex 客户端、AI 对话与 AI 创作工作台迭代。
 
 ---
 
